@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gracias por todo, equipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#262046;
+    --panel:#352c5f;
+    --lav:#c8b6ff;
+    --mint:#b5f0de;
+    --pink:#ffb8da;
+    --peach:#ffd9b0;
+    --sky:#a9d6ff;
+    --text:#f7f3ff;
+    --muted:#cfc6ee;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(900px 500px at 15% -5%, rgba(200,182,255,.28), transparent 60%),
+      radial-gradient(800px 500px at 100% 10%, rgba(255,184,218,.2), transparent 60%),
+      radial-gradient(900px 600px at 50% 110%, rgba(169,214,255,.18), transparent 60%),
+      var(--night);
+    color:var(--text);
+    font-family:"Nunito",system-ui,sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+  }
+  h1,h2,h3{font-family:"Unbounded",system-ui,sans-serif;line-height:1.15;font-weight:800}
+  main{max-width:880px;margin:0 auto;padding:clamp(20px,5vw,48px) 20px 80px}
+
+  /* Hero */
+  .hero{text-align:center;padding-top:8px}
+  .hero h1{font-size:clamp(1.8rem,6vw,3.2rem);margin-bottom:14px;
+    background:linear-gradient(90deg,var(--lav),var(--pink),var(--peach),var(--mint),var(--sky));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:52ch;margin:0 auto 28px;color:var(--muted);font-size:1.1rem}
+  .photo{
+    position:relative;max-width:640px;margin:0 auto;
+    padding:8px;border-radius:28px;
+    background:linear-gradient(135deg,var(--pink),var(--lav),var(--sky),var(--mint));
+    transform:rotate(-1.2deg);
+    box-shadow:0 0 60px rgba(200,182,255,.35);
+  }
+  .photo img{display:block;width:100%;height:auto;border-radius:21px}
+
+  /* Barras de ecualizador */
+  .eq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:70px;margin:34px auto 0;max-width:640px}
+  .eq span{flex:1;max-width:14px;border-radius:6px 6px 2px 2px;height:20%;
+    animation:bounce 1.1s ease-in-out infinite alternate}
+  @keyframes bounce{from{height:12%}to{height:100%}}
+
+  /* Cupón */
+  .coupon-wrap{margin-top:64px}
+  .ticket{
+    position:relative;display:grid;grid-template-columns:1fr 200px;
+    border-radius:26px;overflow:visible;
+    background:linear-gradient(120deg,var(--lav),var(--pink) 55%,var(--peach));
+    color:var(--night);
+    box-shadow:0 18px 60px rgba(255,184,218,.25);
+  }
+  .ticket .main-part{padding:32px 32px 30px}
+  .ticket h2{font-size:clamp(1.3rem,3.6vw,1.9rem);margin-bottom:10px}
+  .ticket p{max-width:40ch;margin-bottom:20px;font-weight:600}
+  .stub{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px 16px;border-left:3px dashed rgba(38,32,70,.45);
+    font-family:"Unbounded",sans-serif;
+  }
+  .stub strong{font-size:2.6rem;line-height:1}
+  .stub small{font-family:"Nunito",sans-serif;font-weight:700;font-size:.95rem;margin-top:6px}
+  .stub::before,.stub::after{
+    content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--night);
+  }
+  .stub::before{top:-13px}
+  .stub::after{bottom:-13px}
+  .btn{
+    display:inline-block;border:0;cursor:pointer;text-decoration:none;
+    font:700 1rem "Nunito",sans-serif;padding:14px 26px;border-radius:999px;
+    background:var(--night);color:var(--text);transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(38,32,70,.35)}
+  .btn:focus-visible,input:focus-visible,.choice input:focus-visible + span{outline:3px solid var(--mint);outline-offset:3px}
+
+  /* Encuesta */
+  .survey{display:none;margin-top:72px;background:var(--panel);border-radius:28px;padding:clamp(22px,5vw,44px);
+    border:1px solid rgba(200,182,255,.25)}
+  .survey.open{display:block}
+  .survey h2{font-size:clamp(1.3rem,4vw,1.8rem);margin-bottom:8px}
+  .survey .lead{color:var(--muted);margin-bottom:26px}
+  fieldset{border:0;padding:0;margin:0 0 26px}
+  legend,.q{font-weight:700;font-size:1.05rem;margin-bottom:10px;padding:0}
+  .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .choice{position:relative;cursor:pointer}
+  .choice input{position:absolute;opacity:0;inset:0}
+  .choice span{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:18px 8px;border-radius:20px;font-weight:700;text-align:center;
+    background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);transition:all .15s;
+  }
+  .choice span b{font-size:2rem;font-weight:400}
+  .choice:nth-child(1) input:checked + span{background:var(--peach);color:var(--night);border-color:var(--peach)}
+  .choice:nth-child(2) input:checked + span{background:var(--sky);color:var(--night);border-color:var(--sky)}
+  .choice:nth-child(3) input:checked + span{background:var(--pink);color:var(--night);border-color:var(--pink)}
+  .choice:hover span{border-color:var(--lav)}
+  label.field{display:block;margin-bottom:16px;font-weight:600}
+  label.field>span{display:block;margin-bottom:6px}
+  input[type=text]{
+    width:100%;padding:13px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.18);
+    background:rgba(38,32,70,.7);color:var(--text);font:600 1rem "Nunito",sans-serif;
+  }
+  input[type=text]::placeholder{color:#9b92c4}
+  #detalle{display:none}
+  #detalle.on{display:block}
+  .three{display:grid;gap:10px}
+  .submit{width:100%;margin-top:6px;background:linear-gradient(90deg,var(--mint),var(--sky),var(--lav));color:var(--night);font-size:1.1rem;padding:16px}
+  .msg{margin-top:14px;font-weight:700;min-height:1.4em}
+  .msg.err{color:var(--pink)}
+  .thanks{display:none;text-align:center;padding:20px 0}
+  .thanks h2{margin-bottom:10px}
+  .thanks p{color:var(--muted);max-width:44ch;margin:0 auto}
+  .survey.done form{display:none}
+  .survey.done .thanks{display:block}
+  .survey.done .intro{display:none}
+
+  /* Música */
+  .entrada{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:22px;text-align:center;padding:24px;
+    background:radial-gradient(700px 500px at 50% 40%, rgba(200,182,255,.35), transparent 65%), var(--night)}
+  .entrada[hidden]{display:none}
+  .entrada h2{font-size:clamp(1.5rem,5vw,2.4rem);max-width:16ch}
+  .entrada .btn{background:linear-gradient(90deg,var(--mint),var(--sky),var(--lav));color:var(--night);font-size:1.15rem;padding:16px 34px}
+  .mute{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
+    font-size:1.3rem;background:var(--lav);color:var(--night);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  .mute:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+
+  @media (max-width:640px){
+    .ticket{grid-template-columns:1fr}
+    .stub{border-left:0;border-top:3px dashed rgba(38,32,70,.45);padding:20px}
+    .stub::before,.stub::after{top:-13px;bottom:auto}
+    .stub::before{left:-13px}
+    .stub::after{left:auto;right:-13px}
+    .ticket .main-part{padding:26px 22px}
+    .choices{grid-template-columns:1fr}
+    .choice span{flex-direction:row;justify-content:center;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .eq span{animation:none;height:50%}
+    html{scroll-behavior:auto}
+    .btn,.choice span{transition:none}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- Portada -->
+  <header class="hero">
+    <h1>Gracias por estos meses, chicas</h1>
+    <p>Terminamos el servicio social y quise dejarles algo para celebrar que trabajar con ustedes fue lo mejor.</p>
+    <div class="photo">
+      <img src="foto.png" alt="Foto del equipo en la alberca">
+    </div>
+    <div class="eq" id="eq" aria-hidden="true"></div>
+  </header>
+
+  <!-- Cupón -->
+  <section class="coupon-wrap" aria-labelledby="cupon-titulo">
+    <div class="ticket">
+      <div class="main-part">
+        <h2 id="cupon-titulo">Cupón para un snack de tu elección</h2>
+        <p>Cuéntame qué se te antoja y yo me encargo del resto.</p>
+        <a class="btn" href="#encuesta" id="canjear">Canjear mi cupón</a>
+      </div>
+      <div class="stub">
+        <strong>x1</strong>
+        <small>snack gratis</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Encuesta -->
+  <section class="survey" id="encuesta" aria-labelledby="encuesta-titulo">
+    <div class="intro">
+      <h2 id="encuesta-titulo">¿Qué se te antoja?</h2>
+      <p class="lead">Elige una categoría, dime el sabor que te gustaría y escribe tus 3 opciones.</p>
+    </div>
+
+    <form id="form" novalidate>
+      <label class="field">
+        <span>Tu nombre</span>
+        <input type="text" name="nombre" id="nombre" autocomplete="given-name" required>
+      </label>
+
+      <fieldset>
+        <legend>Categoría</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="categoria" value="Galletas" required><span><b>🍪</b>Galletas</span></label>
+          <label class="choice"><input type="radio" name="categoria" value="Sabritas" required><span><b>🥔</b>Sabritas</span></label>
+          <label class="choice"><input type="radio" name="categoria" value="Dulces" required><span><b>🍬</b>Dulces</span></label>
+        </div>
+      </fieldset>
+
+      <div id="detalle">
+        <label class="field">
+          <span id="sabor-q"></span>
+          <input type="text" name="sabor" id="sabor" required>
+        </label>
+
+        <div class="q" id="lista-q"></div>
+        <div class="three">
+          <input type="text" id="op1" aria-label="Opción 1" required>
+          <input type="text" id="op2" aria-label="Opción 2" required>
+          <input type="text" id="op3" aria-label="Opción 3" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn submit" id="enviar">Enviar y canjear</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+
+    <div class="thanks" id="thanks">
+      <h2 id="thanks-t">¡Listo!</h2>
+      <p>Tu cupón quedó canjeado. Ya tengo tus respuestas y pronto te llevo tu snack.</p>
+    </div>
+  </section>
+
+</main>
+
+<audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+<button class="mute" id="mute" type="button" aria-label="Activar música">🔇</button>
+<div class="entrada" id="entrada" hidden>
+  <h2>Tengo algo para ustedes</h2>
+  <button class="btn" id="entrar" type="button">Toca para entrar</button>
+</div>
+
+<script>
+  // 1) Pega aquí la URL de tu Apps Script publicada como aplicación web
+  const SHEET_URL = "PEGA_AQUI_LA_URL_DE_APPS_SCRIPT";
+
+  // Barras del ecualizador
+  const colors = ["#c8b6ff","#ffb8da","#ffd9b0","#b5f0de","#a9d6ff"];
+  const eq = document.getElementById("eq");
+  for (let i = 0; i < 36; i++) {
+    const s = document.createElement("span");
+    s.style.background = colors[i % colors.length];
+    s.style.animationDuration = (0.7 + Math.random() * 0.9).toFixed(2) + "s";
+    s.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + "s";
+    eq.appendChild(s);
+  }
+
+  // Textos según la categoría
+  const copy = {
+    Galletas: {
+      sabor: "¿Qué sabor de galleta te gustaría?", saborPh: "Ej. chocolate con avellana",
+      lista: "Tus 3 galletas favoritas", ph: ["Ej. Emperador de chocolate", "Ej. Marías", "Ej. Oreo"]
+    },
+    Sabritas: {
+      sabor: "¿Qué sabor de Sabritas te gustaría?", saborPh: "Ej. queso con chile",
+      lista: "Tus 3 Sabritas favoritas", ph: ["Ej. Doritos Nacho", "Ej. Ruffles queso", "Ej. Sabritas Adobadas"]
+    },
+    Dulces: {
+      sabor: "¿Qué sabor de dulce te gustaría?", saborPh: "Ej. mango con chile",
+      lista: "Tus 3 dulces favoritos", ph: ["Ej. Pulparindo", "Ej. Panditas", "Ej. Mazapán"]
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  const detalle = $("detalle");
+
+  document.querySelectorAll('input[name="categoria"]').forEach(r => {
+    r.addEventListener("change", () => {
+      const c = copy[r.value];
+      $("sabor-q").textContent = c.sabor;
+      $("sabor").placeholder = c.saborPh;
+      $("lista-q").textContent = c.lista;
+      ["op1","op2","op3"].forEach((id, i) => $(id).placeholder = c.ph[i]);
+      detalle.classList.add("on");
+    });
+  });
+
+  $("canjear").addEventListener("click", e => {
+    e.preventDefault();
+    const sv = $("encuesta");
+    sv.classList.add("open");
+    sv.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => $("nombre").focus({preventScroll:true}), 600);
+  });
+
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = $("msg");
+    msg.className = "msg";
+    const cat = document.querySelector('input[name="categoria"]:checked');
+    const data = {
+      nombre: $("nombre").value.trim(),
+      categoria: cat ? cat.value : "",
+      sabor: $("sabor").value.trim(),
+      opcion1: $("op1").value.trim(),
+      opcion2: $("op2").value.trim(),
+      opcion3: $("op3").value.trim()
+    };
+
+    if (!data.nombre) { msg.textContent = "Escribe tu nombre para canjear el cupón."; msg.classList.add("err"); return; }
+    if (!data.categoria) { msg.textContent = "Elige galletas, Sabritas o dulces."; msg.classList.add("err"); return; }
+    if (!data.sabor || !data.opcion1 || !data.opcion2 || !data.opcion3) {
+      msg.textContent = "Completa el sabor y tus 3 opciones."; msg.classList.add("err"); return;
+    }
+    if (SHEET_URL.startsWith("https://docs.google.com/spreadsheets/d/12tfkIOFUAXeFKgltRXVgS5ADbIxgUgyeryd3bnJfo0E/edit?usp=sharing")) {
+      msg.textContent = "Falta conectar la hoja de Google: pega la URL de Apps Script en SHEET_URL."; msg.classList.add("err"); return;
+    }
+
+    const btn = $("enviar");
+    btn.disabled = true; btn.textContent = "Enviando...";
+    try {
+      await fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data)
+      });
+      $("thanks-t").textContent = "¡Listo, " + data.nombre + "!";
+      $("encuesta").classList.add("done");
+      $("encuesta").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      msg.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.";
+      msg.classList.add("err");
+      btn.disabled = false; btn.textContent = "Enviar y canjear";
+    }
+  });
+
+  // Música: se intenta al abrir; si el navegador la bloquea, arranca al tocar "Entrar"
+  const audio = $("musica"), entrada = $("entrada"), mute = $("mute");
+  audio.volume = 0.6;
+  function actualizaMute() {
+    mute.textContent = audio.paused ? "🔇" : "🔊";
+    mute.setAttribute("aria-label", audio.paused ? "Activar música" : "Silenciar música");
+  }
+  audio.addEventListener("play", actualizaMute);
+  audio.addEventListener("pause", actualizaMute);
+  audio.play().catch(() => { entrada.hidden = false; });
+  $("entrar").addEventListener("click", () => {
+    audio.play().catch(() => {});
+    entrada.hidden = true;
+  });
+  mute.addEventListener("click", () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+</script>
+</body>
+</html>
